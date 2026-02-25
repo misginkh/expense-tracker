@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ausgaben" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Ausgaben</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-label">AUSGABEN</div>
+          <div class="header-month" id="currentMonth">—</div>
+        </div>
+        <div class="header-total-wrap">
+          <div class="header-label">GESAMT</div>
+          <div class="header-total" id="totalAmount">€0,00</div>
+        </div>
+      </div>
+      <div class="category-bar" id="categoryBar"></div>
+    </header>
+
+    <!-- List -->
+    <main class="main">
+      <div id="expenseList" class="expense-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">◎</div>
+        <div class="empty-text">Noch keine Ausgaben<br/>diesen Monat.</div>
+      </div>
+    </main>
+
+    <!-- FAB -->
+    <button class="fab" id="openModal" aria-label="Ausgabe hinzufügen">+</button>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <span class="modal-title">Neue Ausgabe</span>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+
+      <div class="field">
+        <label class="field-label">BETRAG</label>
+        <div class="amount-input-wrap">
+          <span class="currency-sym">€</span>
+          <input type="number" id="inputAmount" class="amount-input" placeholder="0,00" min="0" step="0.01" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">KATEGORIE</label>
+        <div class="category-chips" id="categoryChips"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">NOTIZ</label>
+        <input type="text" id="inputNote" class="text-input" placeholder="Wofür?" />
+      </div>
+
+      <div class="field">
+        <label class="field-label">DATUM</label>
+        <input type="date" id="inputDate" class="text-input" />
+      </div>
+
+      <button class="save-btn" id="saveBtn">Speichern</button>
+    </div>
+  </div>
+
+  <!-- Month Nav -->
+  <div class="month-nav" id="monthNav">
+    <button class="month-btn" id="prevMonth">‹</button>
+    <button class="month-btn" id="nextMonth">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
