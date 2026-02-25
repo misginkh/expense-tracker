@@ -118,6 +118,7 @@ function render() {
         <div class="expense-amount">${fmt(e.amount)}</div>`;
 
       setupSwipe(row, e.id);
+      row.addEventListener('click', () => openEditModal(e.id));
       group.appendChild(row);
     });
 
@@ -282,6 +283,71 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
+// EDIT MODAL
+const editBackdrop = document.getElementById('editBackdrop');
+let editingId = null;
+let editSelectedCategory = 'food';
+
+const editChipsContainer = document.getElementById('editCategoryChips');
+CATEGORIES.forEach(cat => {
+  const chip = document.getElementById('button');
+  chip.type = 'button';
+  chip.className = 'chip';
+  chip.dataset.id = cat.id;
+  chip.innerHTML = '<span class="chip-dot" style="background:${cat.color}"></span>${cat.label}';
+  chip.addEventListener('click', () => {
+    editSelectedCategory = cat.id;
+    editChipsContainer.querySelectorAll('.chip').forEach(c => {
+      const cc = getCat(c.dataset.id);
+      c.classList.toggle('active', c.dataset.id === cat.id);
+      c.style.background = c.dataset.id === cat.id ? cc.color : '';
+      c.style.color = c.dataset.id === cat.id ? '#fff' : '';
+    });
+  });
+  editChipsContainer.appendChild(chip);
+});
+
+function openEditModal(id) {
+  const e = expenses.find(x => x.id === id);
+  if (!e) return;
+  editingId = id;
+  document.getElementById('editNote').value = e.note || '';
+  document.getElementById('editAmount').value = e.amount;
+  document.getElementById('editDate').value = e.date;
+  editChipsContainer.querySelectorAll('.chip').forEach(c => {
+    const cc = getCat(c.dataset.id);
+    c.classList.toggle('active', c.dataset.id === e.category);
+    c.style.background = c.dataset.id === e.category ? '#fff' : '';
+  });
+  editBackdrop.classList.add('open');
+  setTimeout(() => document.getElementById('editNote').focus(), 350);
+}
+
+function closeEditModal() {
+  editBackdrop.classList.remove('open');
+  editingId = null;
+}
+
+document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+editBackdrop.addEventListener('click', e => { if (e.target === editBackdrop) closeEditModal(); });
+
+document.getElementById('editSaveBtn').addEventListener('click', () => {
+  if (!editingId) return;
+  const amount = parseFloat(document.getElementById('editAmount').value.replace(',', '.'));
+  const note   = document.getElementById('editNote').value.trim();
+  const date   = document.getElementById('editDate').value;
+  if (!amount || amount <= 0) { showToast('Bitte einen Betrag eingeben'); return; }
+  if (!date) { showToast('Bitte ein Datum wählen'); return; }
+  const idx = expenses.findIndex(x => x.id === editingId);
+  if (idx !== -1) {
+    expenses[idx] = { ...expenses[idx], amount, note, date, category: editSelectedCategory };
+    save();
+    render();
+    closeEditModal();
+    showToast('Gespeichert ✓');
+  }
+});
 
 /* ────────────────────────────────────────────
    INIT

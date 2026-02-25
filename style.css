@@ -2,13 +2,13 @@
    VARIABLES & RESET
 ─────────────────────────────────────────── */
 :root {
-  --bg:       #0f0f0f;
-  --surface:  #181818;
-  --surface2: #222222;
-  --border:   #2a2a2a;
-  --text:     #f0ede8;
-  --muted:    #666;
-  --accent:   #d4f57a;   /* electric lime */
+  --bg:       #f7f6f3;
+  --surface:  #ffffff;
+  --surface2: #f0efe9;
+  --border:   #e2e0d8;
+  --text:     #1a1a1a;
+  --muted:    #888;
+  --accent:   #2563eb;   /* electric lime */
   --danger:   #ff5a5a;
 
   --cat-food:      #f4a261;
@@ -266,7 +266,7 @@ html, body {
   height: 58px;
   border-radius: 50%;
   background: var(--accent);
-  color: #0f0f0f;
+  color: #ffffff;
   font-size: 28px;
   line-height: 1;
   border: none;
@@ -274,7 +274,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 24px rgba(212, 245, 122, 0.35);
+  box-shadow: 0 4px 24px rgba(37, 999, 235, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   z-index: 20;
 }
@@ -485,7 +485,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 16px;
   border-radius: 12px;
   background: var(--accent);
-  color: #0f0f0f;
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
